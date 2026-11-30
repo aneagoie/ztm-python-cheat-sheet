@@ -16,7 +16,7 @@ Contents
 
 Numbers
 ----
-**python's 2 main types for Numbers is int and float (or integers and floating point numbers)**
+**Python has three built-in numeric types: int, float and complex.**
 ```python
 type(1)   # int 
 type(-10) # int
@@ -24,6 +24,7 @@ type(0)   # int
 type(0.0) # float
 type(2.2) # float
 type(4E2) # float - 4*10 to the power of 2
+type(1j)  # complex
 ```
 
 ```python
@@ -33,7 +34,9 @@ type(4E2) # float - 4*10 to the power of 2
 10 * 3  # 30
 10 ** 3 # 1000
 10 / 3  # 3.3333333333333335
-10 // 3 # 3 --> floor division - no decimals and returns an int
+10 // 3 # 3 --> floor division - rounds towards negative infinity
+10.0 // 3 # 3.0 --> returns a float when either operand is a float
+-10 // 3 # -4 --> rounds down, not towards zero
 10 % 3  # 1 --> modulo operator - return the remainder. Good for deciding if number is even or odd
 ```
 
@@ -95,7 +98,7 @@ len('turtle') # 6
 'and cook rice'.endswith('rice')      # True
 'still there?'.upper()                # STILL THERE?
 'HELLO?!'.lower()                     # hello?!
-'ok, I am done.'.capitalize()         # 'Ok, I am done.'
+'ok, I am done.'.capitalize()         # 'Ok, i am done.'
 'oh hi there'.count('e')              # 2
 'bye bye'.index('e')                  # 2
 'oh hi there'.find('i')               # 4 --> returns the starting index position of the first occurrence
@@ -126,7 +129,7 @@ Boolean
 bool(True)
 bool(False)
 
-# all of the below evaluate to False. Everything else will evaluate to True in Python.
+# Common examples of values that evaluate to False (not an exhaustive list).
 print(bool(None))
 print(bool(False))
 print(bool(0))
@@ -184,7 +187,7 @@ new_basket2 = basket[:]
 [1,2,3].pop(1)   # 2 --> mutates original list
 [1,2,3].remove(2)# None --> [1,3] Removes first occurrence of item or raises ValueError.
 [1,2,3].clear()  # None --> mutates original list and removes all items: []
-del [1,2,3][0]   # None --> removes item on index 0 or raises IndexError
+del [1,2,3][0]   # removes item at index 0 or raises IndexError; del is a statement
 ```
 
 ```python
@@ -229,14 +232,14 @@ for row in range(len(mx)):
 [mx[row][col] for row in range(len(mx)) for col in range(len(mx[0]))] # [1,2,3,4,5,6]
 
 # Combine columns with zip and *:
-[x for x in zip(*mx)] # [(1, 3), (2, 4)]
+[x for x in zip(*mx)] # [(1, 4), (2, 5), (3, 6)]
 
 ```
 
 ```python
 # List Comprehensions
-# new_list[<action> for <item> in <iterator> if <some condition>]
-a = [i for i in 'hello']                  # ['h', 'e', 'l', 'l', '0']
+# new_list = [<action> for <item> in <iterable> if <some condition>]
+a = [i for i in 'hello']                  # ['h', 'e', 'l', 'l', 'o']
 b = [i*2 for i in [1,2,3]]                # [2, 4, 6]
 c = [i for i in range(0,10) if i % 2 == 0]# [0, 2, 4, 6, 8]
 ```
@@ -274,9 +277,11 @@ my_dict['favourite_snack'] = 'Grapes'# {'name': 'Andrei Neagoie', 'age': 30, 'ma
 my_dict.get('age')                   # 30 --> Returns None if key does not exist.
 my_dict.get('ages', 0 )              # 0 --> Returns default (2nd param) if key is not found
 
-#Remove key
-del my_dict['name']
-my_dict.pop('name', None)
+# Remove key (using copies to keep my_dict unchanged for later examples)
+dict_copy = my_dict.copy()
+del dict_copy['name']
+dict_copy = my_dict.copy()
+dict_copy.pop('name', None)
 ```
 
 ```python
@@ -284,7 +289,7 @@ my_dict.update({'cool': True})                                         # {'name'
 {**my_dict, **{'cool': True} }                                         # {'name': 'Andrei Neagoie', 'age': 30, 'magic_power': False, 'favourite_snack': 'Grapes', 'cool': True}
 new_dict = dict([['name','Andrei'],['age',32],['magic_power',False]])  # Creates a dict from collection of key-value pairs.
 new_dict = dict(zip(['name','age','magic_power'],['Andrei',32, False]))# Creates a dict from two collections.
-new_dict = my_dict.pop('favourite_snack')                              # Removes item from dictionary.
+snack = my_dict.pop('favourite_snack')                                # 'Grapes' --> Removes item and returns its value.
 ```
 
 ```python
@@ -332,18 +337,18 @@ Sets
 **Unorderd collection of unique elements.**
 ```python
 my_set = set()
-my_set.add(1)  # {1}
-my_set.add(100)# {1, 100}
-my_set.add(100)# {1, 100} --> no duplicates!
+my_set.add(1)  # None --> set becomes {1}
+my_set.add(100)# None --> set becomes {1, 100}
+my_set.add(100)# None --> set becomes {1, 100} --> no duplicates!
 ```
 
 ```python
 new_list = [1,2,3,3,3,4,4,5,6,1]
 set(new_list)           # {1, 2, 3, 4, 5, 6}
 
-my_set.remove(100)      # {1} --> Raises KeyError if element not found
-my_set.discard(100)     # {1} --> Doesn't raise an error if element not found
-my_set.clear()          # {}
+my_set.remove(100)      # None --> set becomes {1}; raises KeyError if element not found
+my_set.discard(100)     # None --> set remains {1}; doesn't raise an error if element not found
+my_set.clear()          # None --> empties the set (set())
 new_set = {1,2,3}.copy()# {1,2,3}
 ```
 
@@ -409,7 +414,7 @@ Loops
 my_list = [1,2,3]
 my_tuple = (1,2,3)
 my_list2 = [(1,2), (3,4), (5,6)]
-my_dict = {'a': 1, 'b': 2. 'c': 3}
+my_dict = {'a': 1, 'b': 2, 'c': 3}
 
 for num in my_list:
     print(num) # 1, 2, 3
@@ -436,7 +441,7 @@ while <condition that evaluates to boolean>:
   if <condition that evaluates to boolean>:
     break # break out of while loop
   if <condition that evaluates to boolean>:
-    continue # continue to the next line in the block
+    continue # skip the rest of the block and start the next iteration
 ```
 
 ```python
@@ -479,7 +484,7 @@ counter.most_common()[0] # ('blue', 3)
 
 Named Tuple
 -----------
-* **Tuple is an immutable and hashable list.**
+* **A tuple is an immutable sequence, hashable if all its elements are hashable.**
 * **Named tuple is its subclass with named elements.**
 
 ```python
@@ -622,7 +627,7 @@ Map Filter Reduce
 ```python
 from functools import reduce
 list(map(lambda x: x + 1, range(10)))            # [1, 2, 3, 4, 5, 6, 7, 8, 9,10]
-list(filter(lambda x: x > 5, range(10)))         # (6, 7, 8, 9)
+list(filter(lambda x: x > 5, range(10)))         # [6, 7, 8, 9]
 reduce(lambda acc, x: acc + x, range(10))        # 45
 ```
 
@@ -742,12 +747,12 @@ import functools
 
 def performance(func):
 
-    @functools.wraps()
+    @functools.wraps(func)
     def wrapper(*args, **kwargs):
         t1 = time()
         result = func(*args, **kwargs)
         t2 = time() 
-        print(f"Took: {t2 - t1} ms")
+        print(f"Took: {t2 - t1} s")
         return result
     return wrapper
 
@@ -939,7 +944,7 @@ import csv
 ```python
 def read_csv_file(filename):
     with open(filename, encoding='utf-8') as file:
-        return csv.reader(file, delimiter=';')
+        return list(csv.reader(file, delimiter=';'))
 ```
 
 ### Write Rows to CSV File
@@ -1023,7 +1028,7 @@ from statistics import mean, median, variance, pvariance, pstdev
 ### Random
 ```python
 from random import random, randint, choice, shuffle
-random() # random float between 0 and 1
+random() # random float in the interval [0.0, 1.0)
 randint(0, 100) # random integer between 0 and 100
 random_el = choice([1,2,3,4]) # select a random element from list
 shuffle([1,2,3,4]) # shuffles a list
